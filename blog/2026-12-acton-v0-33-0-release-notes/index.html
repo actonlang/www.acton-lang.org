@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    
+    <link rel="icon" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.png">
+    
+    <style>
+    :root {
+        --acton-yellow: #ffd42a;
+        --acton-yellow-soft: #fff3b4;
+        --acton-yellow-strong: #9c7412;
+        --acton-steel-950: #151617;
+        --acton-steel-900: #202326;
+        --acton-steel-800: #33373a;
+        --acton-steel-700: #454b4f;
+        --acton-steel-600: #5f666a;
+        --acton-steel-300: #c8cdd0;
+        --acton-steel-200: #dfe2e3;
+        --acton-steel-100: #eef0ef;
+        --acton-paper: #f7f8f6;
+
+        --primary-color: var(--acton-yellow);
+        --primary-color-touch: var(--acton-yellow);
+        --primary-text-color: #191b1c;
+        --primary-hero-text-color: var(--acton-paper);
+        --nav-text-color: var(--acton-paper);
+        --primary-link-color: #785600;
+        --secondary-color: var(--acton-steel-100);
+        --secondary-color-accent: var(--acton-paper);
+        --secondary-text-color: var(--acton-steel-700);
+        --toc-highlight-text-color: var(--acton-yellow-strong);
+        --tertiary-color: var(--acton-steel-900);
+        --panel-color: rgba(247, 248, 246, 0.94);
+        --border-color: rgba(35, 38, 40, 0.16);
+        --chrome-color: var(--acton-steel-900);
+        --code-color: #f4f4f1;
+        color-scheme: light dark;
+    }
+
+    @media (prefers-color-scheme: dark){
+        :root {
+            --primary-text-color: #f2f3ef;
+            --nav-text-color: var(--acton-paper);
+            --primary-link-color: var(--acton-yellow);
+            --secondary-color: var(--acton-steel-950);
+            --secondary-color-accent: var(--acton-steel-900);
+            --secondary-text-color: var(--acton-steel-300);
+            --toc-highlight-text-color: var(--acton-yellow);
+            --tertiary-color: #111213;
+            --panel-color: rgba(32, 35, 38, 0.9);
+            --border-color: rgba(255, 255, 255, 0.14);
+            --chrome-color: #111213;
+            --code-color: #1a1c1d;
+        }
+    }
+</style>
+
+    <link href="https://fonts.googleapis.com/css?family=Alfa+Slab+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Fira+Sans:400,500,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/normalize.css">
+    <link rel="stylesheet" href="https://www.acton-lang.org/juice.css">
+    
+    
+</head>
+
+<body>
+    
+<header class="box-shadow">
+    
+<a class="site-logo" href="https://www.acton-lang.org">
+    <span class="brand-mark" aria-hidden="true">
+        <img src="https://www.acton-lang.org/acton-mark.svg" alt="">
+    </span>
+    <span>Acton</span>
+</a>
+
+<nav class="site-nav" aria-label="Primary navigation">
+    <a class="nav-item" href="https://github.com/actonlang/acton">GitHub</a>
+    <a class="nav-item" href="https://www.acton-lang.org/blog">Blog</a>
+    <a class="nav-item" href="https://acton.guide/">Guide</a>
+    <a class="nav-item" href="https://play.acton.guide/">Play</a>
+    <a class="nav-item" href="https://ask.acton.guide/">Ask</a>
+</nav>
+
+</header>
+
+
+    <main>
+        
+        
+        
+        
+        
+        <div class="toc">
+            <div class="toc-sticky">
+                
+                <div class="toc-item">
+                    <a class="subtext" href="https://www.acton-lang.org/blog/2026-12-acton-v0-33-0-release-notes/#acton-v0-33-0-actor-inheritance-fast-immutable-data-vectorized-loops">Acton v0.33.0: Actor Inheritance, Fast Immutable Data, Vectorized Loops</a>
+                </div>
+                
+                
+                <div class="toc-item-child">
+                    <a class="subtext" href="https://www.acton-lang.org/blog/2026-12-acton-v0-33-0-release-notes/#actor-inheritance"><small>- Actor inheritance</small></a>
+                </div>
+                
+                <div class="toc-item-child">
+                    <a class="subtext" href="https://www.acton-lang.org/blog/2026-12-acton-v0-33-0-release-notes/#immutable-collections-now-fast"><small>- Immutable collections, now fast</small></a>
+                </div>
+                
+                <div class="toc-item-child">
+                    <a class="subtext" href="https://www.acton-lang.org/blog/2026-12-acton-v0-33-0-release-notes/#numerical-loops-on-vector-and-matrix-instructions"><small>- Numerical loops on vector and matrix instructions</small></a>
+                </div>
+                
+                <div class="toc-item-child">
+                    <a class="subtext" href="https://www.acton-lang.org/blog/2026-12-acton-v0-33-0-release-notes/#show-and-bool"><small>- Show and Bool</small></a>
+                </div>
+                
+                <div class="toc-item-child">
+                    <a class="subtext" href="https://www.acton-lang.org/blog/2026-12-acton-v0-33-0-release-notes/#a-faster-leaner-core"><small>- A faster, leaner core</small></a>
+                </div>
+                
+                <div class="toc-item-child">
+                    <a class="subtext" href="https://www.acton-lang.org/blog/2026-12-acton-v0-33-0-release-notes/#generators-and-a-snappier-workflow"><small>- Generators and a snappier workflow</small></a>
+                </div>
+                
+                <div class="toc-item-child">
+                    <a class="subtext" href="https://www.acton-lang.org/blog/2026-12-acton-v0-33-0-release-notes/#standard-library-and-runtime"><small>- Standard library and runtime</small></a>
+                </div>
+                
+                <div class="toc-item-child">
+                    <a class="subtext" href="https://www.acton-lang.org/blog/2026-12-acton-v0-33-0-release-notes/#before-upgrading"><small>- Before upgrading</small></a>
+                </div>
+                
+                
+                
+            </div>
+        </div>
+        
+        
+
+        <div class="content text">
+            
+<div class="heading-text"></div>
+<h1 id="acton-v0-33-0-actor-inheritance-fast-immutable-data-vectorized-loops">Acton v0.33.0: Actor Inheritance, Fast Immutable Data, Vectorized Loops</h1>
+<p>Actors now support inheritance. This release also makes the immutable
+collections from v0.31 fast to change, so a functional style works for large
+data too, and it turns ordinary numerical loops into vector and matrix
+instructions, a little faster than Apple's own Accelerate library on one thread.
+Printing and truth tests are now ordinary protocols that any type can
+implement. Much of the builtin library moved from C to Zig, the garbage
+collector learned which fields are pointers, and generators bring tools like
+<code>npm</code> into a build without making every build depend on them.</p>
+<h2 id="actor-inheritance">Actor inheritance</h2>
+<p>Actors are how an Acton program is put together, and now a family of actors can
+share code. A child actor names its parent after <code>&lt;</code> and passes it constructor
+arguments:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="python"><span class="giallo-l"><span>actor</span><span> Counter</span><span>(</span><span>start</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> int</span><span>)</span><span>:</span></span>
+<span class="giallo-l"><span>    var</span><span> count</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> start</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    def</span><span style="color: light-dark(#6F42C1, #B392F0);"> increment</span><span>(</span><span>)</span><span> -&gt;</span><span style="color: light-dark(#005CC5, #79B8FF);"> int</span><span>:</span></span>
+<span class="giallo-l"><span>        count</span><span style="color: light-dark(#D73A49, #F97583);"> +=</span><span style="color: light-dark(#005CC5, #79B8FF);"> 1</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">        return</span><span> count</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>actor</span><span> StepCounter</span><span>(</span><span>start</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> int</span><span>,</span><span> step</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> int</span><span>)</span><span style="color: light-dark(#D73A49, #F97583);"> &lt;</span><span> Counter</span><span>(</span><span>start</span><span>)</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    def</span><span style="color: light-dark(#6F42C1, #B392F0);"> increment</span><span>(</span><span>)</span><span> -&gt;</span><span style="color: light-dark(#005CC5, #79B8FF);"> int</span><span>:</span></span>
+<span class="giallo-l"><span>        count</span><span style="color: light-dark(#D73A49, #F97583);"> +=</span><span> step</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">        return</span><span> count</span></span></code></pre>
+<p><code>StepCounter</code> gets the state and methods of <code>Counter</code> and overrides
+<code>increment</code>. The parent's initialization runs first, on the same actor, and
+then the child's. A child is a subtype of its parent, so a variable of type
+<code>Counter</code> can hold a <code>StepCounter</code>, and calls go to the child's overrides. The
+child is still one actor, with one identity and one message queue. The parent's
+constructor parameters are not visible in the child.</p>
+<p>An actor declared without constructor parentheses is abstract. It can provide
+state and default methods, and it can require members that every concrete
+descendant must supply. It cannot be created on its own:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="python"><span class="giallo-l"><span>actor</span><span> Greeter</span><span>:</span></span>
+<span class="giallo-l"><span>    greeting</span><span>:</span><span> action</span><span>(</span><span>)</span><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;"> -&gt;</span><span style="color: light-dark(#005CC5, #79B8FF);"> str</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    def</span><span style="color: light-dark(#6F42C1, #B392F0);"> greet</span><span>(</span><span>name</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> str</span><span>)</span><span> -&gt;</span><span style="color: light-dark(#005CC5, #79B8FF);"> str</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">        return</span><span> greeting</span><span>(</span><span>)</span><span style="color: light-dark(#D73A49, #F97583);"> +</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">, </span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#D73A49, #F97583);"> +</span><span> name</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>actor</span><span> English</span><span>(</span><span>)</span><span style="color: light-dark(#D73A49, #F97583);"> &lt;</span><span> Greeter</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    def</span><span style="color: light-dark(#6F42C1, #B392F0);"> greeting</span><span>(</span><span>)</span><span> -&gt;</span><span style="color: light-dark(#005CC5, #79B8FF);"> str</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">        return</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">Hello</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>actor</span><span> Loud</span><span>(</span><span>)</span><span style="color: light-dark(#D73A49, #F97583);"> &lt;</span><span> English</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    def</span><span style="color: light-dark(#6F42C1, #B392F0);"> greet</span><span>(</span><span>name</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> str</span><span>)</span><span> -&gt;</span><span style="color: light-dark(#005CC5, #79B8FF);"> str</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">        return</span><span> English</span><span>.</span><span>greet</span><span>(</span><span>name</span><span>)</span><span>.</span><span>upper</span><span>(</span><span>)</span><span style="color: light-dark(#D73A49, #F97583);"> +</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">!</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span></code></pre>
+<p><code>English</code> supplies the required <code>greeting</code>. <code>Loud</code> overrides <code>greet</code> and calls
+its parent's version with <code>English.greet(...)</code>, which runs on the same actor
+without an explicit <code>self</code>. Asked to greet <code>"world"</code>, a <code>Loud</code> actor returns
+<code>HELLO, WORLD!</code>.</p>
+<p>Actors can also implement protocols through <code>extension</code> declarations, so
+generic code can work with actors as it does with classes, while their state
+stays private. <code>isinstance</code> checks, and conditions that narrow a type, work with
+actor types, abstract parents included. A member can take its value from a
+constructor parameter of the same name, as in <code>name = name</code>, and such a member
+can satisfy a requirement of an abstract parent.</p>
+<p><code>@final</code> before a class or an actor closes it to inheritance. The builtin types
+implemented in C, such as <code>int</code>, <code>str</code> and <code>list</code>, are now final, so
+subclassing them can no longer corrupt memory. <code>Env</code> and the other capability
+types are final too, so a capability cannot be forged by subclassing it.</p>
+<p>Related work: <a rel="external" href="https://github.com/actonlang/acton/pull/3484">#3484</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3497">#3497</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3501">#3501</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3520">#3520</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3531">#3531</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3567">#3567</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3570">#3570</a>, and
+<a rel="external" href="https://github.com/actonlang/acton/pull/3575">#3575</a>.</p>
+<h2 id="immutable-collections-now-fast">Immutable collections, now fast</h2>
+<p>Acton v0.31 introduced the immutable collections <code>ilist</code>, <code>idict</code> and <code>iset</code>.
+They enable a more functional style of programming: instead of changing data in
+place, you make a new version, and the old one stays exactly as it was. Until
+now, though, each new version copied the whole collection, so building a large
+collection one change at a time took time that grew with the square of its
+size.</p>
+<p>Now a new version shares storage with the one before it and stores only what
+changed. An <code>idict</code> or <code>iset</code> shares its hash table and records its changes
+beside it, and a long <code>ilist</code> becomes a view or a tree of arrays. With 100,000
+entries on an Apple M4 Pro:</p>
+<table><thead><tr><th>Operation</th><th style="text-align: right">Before</th><th style="text-align: right">Now</th></tr></thead><tbody>
+<tr><td>Replace one entry of an <code>idict</code></td><td style="text-align: right">3.7 ms</td><td style="text-align: right">about 100 ns</td></tr>
+<tr><td>Add or remove one element of an <code>iset</code></td><td style="text-align: right">about 165 µs</td><td style="text-align: right">about 120 ns</td></tr>
+<tr><td>Slice three quarters of an <code>ilist</code></td><td style="text-align: right">88 µs</td><td style="text-align: right">0.02 µs</td></tr>
+</tbody></table>
+<p>Replacing an entry is 35,000 times faster, and it costs little more in an
+<code>idict</code> of 100,000 entries than in one of ten. Comparing two versions of one
+<code>idict</code> or <code>iset</code> skips the parts they share.</p>
+<p>Operators make the new versions. <code>|</code> adds or replaces entries, and the
+right-hand value wins for a key in both. <code>-</code> removes keys, <code>&amp;</code> keeps the keys
+found in both operands, and <code>^</code> keeps the keys found in just one. An augmented
+assignment such as <code>d |= other</code> also makes a new version. Replaced keys keep
+their place, and new keys come last:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="python"><span class="giallo-l"><span>inventory</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> idict</span><span>(</span><span>[</span><span>(</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">apples</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span style="color: light-dark(#005CC5, #79B8FF);"> 2</span><span>)</span><span>,</span><span> (</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">bananas</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span style="color: light-dark(#005CC5, #79B8FF);"> 4</span><span>)</span><span>]</span><span>)</span></span>
+<span class="giallo-l"><span>restocked</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> inventory</span><span style="color: light-dark(#D73A49, #F97583);"> |</span><span> idict</span><span>(</span><span>[</span><span>(</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">apples</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span style="color: light-dark(#005CC5, #79B8FF);"> 10</span><span>)</span><span>,</span><span> (</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">pears</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span style="color: light-dark(#005CC5, #79B8FF);"> 1</span><span>)</span><span>]</span><span>)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">print</span><span>(</span><span>inventory</span><span>)</span><span style="color: light-dark(#6A737D, #6A737D);">    #</span><span style="color: light-dark(#6A737D, #6A737D);"> idict({&#39;apples&#39;:2, &#39;bananas&#39;:4})</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">print</span><span>(</span><span>restocked</span><span>)</span><span style="color: light-dark(#6A737D, #6A737D);">    #</span><span style="color: light-dark(#6A737D, #6A737D);"> idict({&#39;apples&#39;:10, &#39;bananas&#39;:4, &#39;pears&#39;:1})</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>history</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> [</span><span>idict</span><span>(</span><span>[</span><span>(</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">apples</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span style="color: light-dark(#005CC5, #79B8FF);"> 2</span><span>)</span><span>]</span><span>)</span><span>]</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">for</span><span> fruit</span><span>,</span><span> count</span><span style="color: light-dark(#D73A49, #F97583);"> in</span><span> [</span><span>(</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">pears</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span style="color: light-dark(#005CC5, #79B8FF);"> 1</span><span>)</span><span>,</span><span> (</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">apples</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span style="color: light-dark(#005CC5, #79B8FF);"> 3</span><span>)</span><span>]</span><span>:</span></span>
+<span class="giallo-l"><span>    history</span><span>.</span><span>append</span><span>(</span><span>history</span><span>[</span><span style="color: light-dark(#D73A49, #F97583);">-</span><span style="color: light-dark(#005CC5, #79B8FF);">1</span><span>]</span><span style="color: light-dark(#D73A49, #F97583);"> |</span><span> idict</span><span>(</span><span>[</span><span>(</span><span>fruit</span><span>,</span><span> count</span><span>)</span><span>]</span><span>)</span><span>)</span></span></code></pre>
+<p>Every version in <code>history</code> stays intact, and they share most of their storage.
+An <code>ilist</code> works the same way with <code>+</code> and slices: <code>xs[:i] + ilist([v]) + xs[i+1:]</code> replaces one element and leaves <code>xs</code> untouched.</p>
+<p><code>str</code> and <code>bytes</code> are immutable too, and they get the same treatment.
+Concatenation, <code>join</code> and repetition build balanced trees of chunks, and a
+large slice shares the bytes of its source. Joining 1,000 parts got about
+2,400 times faster, and building a string with <code>+=</code> in a loop no longer copies
+it at every step. Comparing, hashing and copying values of 8 MiB or more
+fetch the next chunks ahead of time.</p>
+<p>Reading a version with many changes can be slower than reading a flat one.
+When a value will be read far more often than it is changed, <code>idict(d.items())</code>,
+<code>ilist(xs)</code>, <code>str(s)</code> or <code>bytes(b)</code> makes a flat copy, which also lets go of
+storage that a slice kept from its source. <code>dict(d.items())</code> and
+<code>idict(d.items())</code> copy without hashing the keys again.</p>
+<p>Related work: <a rel="external" href="https://github.com/actonlang/acton/pull/3589">#3589</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3600">#3600</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3601">#3601</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3607">#3607</a>, and
+<a rel="external" href="https://github.com/actonlang/acton/pull/3611">#3611</a>.</p>
+<h2 id="numerical-loops-on-vector-and-matrix-instructions">Numerical loops on vector and matrix instructions</h2>
+<p>Acton now turns ordinary numerical loops into vector and matrix instructions.
+Write the loop the way the textbook does, over <code>array[float]</code> or a dense
+<code>matrix[float]</code>:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="python"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">import</span><span> std</span><span>.</span><span>math</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">from</span><span> matrix</span><span style="color: light-dark(#D73A49, #F97583);"> import</span><span> matrix</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>mut</span><span style="color: light-dark(#D73A49, #F97583);"> def</span><span style="color: light-dark(#6F42C1, #B392F0);"> product</span><span>(</span><span>a</span><span>:</span><span> matrix</span><span>[</span><span style="color: light-dark(#005CC5, #79B8FF);">float</span><span>]</span><span>,</span><span> b</span><span>:</span><span> matrix</span><span>[</span><span style="color: light-dark(#005CC5, #79B8FF);">float</span><span>]</span><span>)</span><span> -&gt;</span><span> matrix</span><span>[</span><span style="color: light-dark(#005CC5, #79B8FF);">float</span><span>]</span><span>:</span></span>
+<span class="giallo-l"><span>    m</span><span>,</span><span> depth</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> a</span><span>.</span><span>shape</span><span>(</span><span>)</span></span>
+<span class="giallo-l"><span>    rows</span><span>,</span><span> n</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> b</span><span>.</span><span>shape</span><span>(</span><span>)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    if</span><span> depth</span><span style="color: light-dark(#D73A49, #F97583);"> !=</span><span> rows</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">        raise</span><span style="color: light-dark(#005CC5, #79B8FF);"> ValueError</span><span>(</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">matrix dimensions do not match</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    c</span><span>:</span><span> matrix</span><span>[</span><span style="color: light-dark(#005CC5, #79B8FF);">float</span><span>]</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> matrix</span><span>(</span><span>m</span><span>,</span><span> n</span><span>)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    for</span><span> i</span><span style="color: light-dark(#D73A49, #F97583);"> in</span><span style="color: light-dark(#005CC5, #79B8FF);"> range</span><span>(</span><span>m</span><span>)</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">        for</span><span> j</span><span style="color: light-dark(#D73A49, #F97583);"> in</span><span style="color: light-dark(#005CC5, #79B8FF);"> range</span><span>(</span><span>n</span><span>)</span><span>:</span></span>
+<span class="giallo-l"><span>            total</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> 0.0</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">            for</span><span> k</span><span style="color: light-dark(#D73A49, #F97583);"> in</span><span style="color: light-dark(#005CC5, #79B8FF);"> range</span><span>(</span><span>depth</span><span>)</span><span>:</span></span>
+<span class="giallo-l"><span>                total</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> std</span><span>.</span><span>math</span><span>.</span><span>fma</span><span>(</span><span>a</span><span>[</span><span>i</span><span>,</span><span> k</span><span>]</span><span>,</span><span> b</span><span>[</span><span>k</span><span>,</span><span> j</span><span>]</span><span>,</span><span> total</span><span>)</span></span>
+<span class="giallo-l"><span>            c</span><span>[</span><span>i</span><span>,</span><span> j</span><span>]</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> total</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    return</span><span> c</span></span></code></pre>
+<p>The compiler recognizes loops like this one: pointwise arithmetic, matrix
+products, squared distances, convolutions, and repeated passes over rows of a
+fixed width. It checks the bounds and fetches the storage once before the loop,
+instead of at every access. It then reorders the loop so that independent sums
+advance together, which lets the C compiler compute them side by side with SIMD
+instructions, and it transposes a reused input when that pays off. With the
+default C backend, matrix products in our benchmarks ran 4 to 7 times faster,
+and convolutions up to 20 times faster. When a check before the loop fails, the
+original loop runs instead, so an <code>IndexError</code> comes at the same index as
+before.</p>
+<p>The experimental Zig backend goes further:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">acton</span><span style="color: light-dark(#032F62, #9ECBFF);"> build</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-fast</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-loop-backend=zig</span></span></code></pre>
+<p>It computes the sums in vector registers and works through the matrices in
+tiles that fit in the cache. Dot products and matrix-vector products qualify
+too. On the PLB2 matrix benchmark, Acton with the Zig backend runs about twice
+as fast as the benchmark suite's own C and Nim versions.</p>
+<p>Apple silicon with the Scalable Matrix Extension (SME), such as the M4, has a
+matrix unit, where one instruction updates a whole tile of the result. On
+macOS, the Zig backend sends a matrix product to it when the sums use
+<code>std.math.fma</code>, as above. Set <code>ACTON_SME=off</code> to turn this off, or <code>ACTON_SME=trace</code> to see when
+it happens.</p>
+<p>Multiplying two 1,500 × 1,500 matrices on one thread of an Apple M4:</p>
+<table><thead><tr><th>How it runs</th><th style="text-align: right">Whole program</th></tr></thead><tbody>
+<tr><td>Before this release</td><td style="text-align: right">12.89 s</td></tr>
+<tr><td>Vector instructions and cache tiling</td><td style="text-align: right">209 ms</td></tr>
+<tr><td>The SME matrix unit</td><td style="text-align: right">25 ms</td></tr>
+</tbody></table>
+<p>That is about 500 times faster than before. Measured against Apple's own
+Accelerate library on the same matrices, on one thread, Acton's kernel took
+15.78 ms, which is 428 billion floating-point operations a second. Accelerate
+took 16.93 ms, at 399 billion. Across 33 matrix shapes, Acton was faster on 27.</p>
+<p>None of this changes the answer. Each sum still adds its terms in the order
+you wrote them, so the result matches the plain loop bit for bit. Rounding is
+explicit too: <code>x * y + z</code> now rounds the product before the addition, also
+with <code>--fast</code>, and <code>std.math.fma(x, y, z)</code> rounds once.</p>
+<p>Array lengths can now be part of a type, so shape mistakes are caught when the
+program compiles:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="python"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">from</span><span> std</span><span>.</span><span>fixedarray</span><span style="color: light-dark(#D73A49, #F97583);"> import</span><span> FixedArray</span><span>,</span><span> dot</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">def</span><span> weighted_sum</span><span>[</span><span>N</span><span>]</span><span>(</span><span>samples</span><span>:</span><span> FixedArray</span><span>[</span><span>N</span><span>,</span><span style="color: light-dark(#005CC5, #79B8FF);"> float</span><span>]</span><span>,</span><span> weights</span><span>:</span><span> FixedArray</span><span>[</span><span>N</span><span>,</span><span style="color: light-dark(#005CC5, #79B8FF);"> float</span><span>]</span><span>)</span><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;"> -&gt;</span><span style="color: light-dark(#005CC5, #79B8FF);"> float</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    return</span><span> dot</span><span>(</span><span>samples</span><span>,</span><span> weights</span><span>)</span></span></code></pre>
+<p>Pass three samples and four weights, and the compiler stops with "Lengths 4 and
+3 must be equal". <code>length[N]()</code> reads a length as an <code>int</code>, and a
+length-generic function compiles to one body that serves every length.
+Arithmetic on <code>FixedArray[8, float]</code> uses SIMD instructions directly.</p>
+<p>Related work: <a rel="external" href="https://github.com/actonlang/acton/pull/3523">#3523</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3529">#3529</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3574">#3574</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3576">#3576</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3579">#3579</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3581">#3581</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3584">#3584</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3585">#3585</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3588">#3588</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3590">#3590</a>, and
+<a rel="external" href="https://github.com/actonlang/acton/pull/3596">#3596</a>.</p>
+<h2 id="show-and-bool">Show and Bool</h2>
+<p>How a value prints and whether it counts as true are now ordinary protocols,
+<code>Show</code> and <code>Bool</code>. A type implements them with an <code>extension</code>:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="python"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">class</span><span style="color: light-dark(#6F42C1, #B392F0);"> Temperature</span><span>(</span><span style="color: light-dark(#005CC5, #79B8FF);">object</span><span>)</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    def</span><span style="color: light-dark(#005CC5, #79B8FF);"> __init__</span><span>(</span><span>self</span><span>,</span><span> celsius</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> float</span><span>)</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">        self</span><span>.</span><span>celsius</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> celsius</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>extension</span><span> Temperature</span><span>(</span><span>Show</span><span>)</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    def</span><span style="color: light-dark(#005CC5, #79B8FF);"> __str__</span><span>(</span><span>self</span><span>)</span><span> -&gt;</span><span style="color: light-dark(#005CC5, #79B8FF);"> str</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">        return</span><span style="color: light-dark(#D73A49, #F97583);"> f</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#005CC5, #79B8FF);">{</span><span style="color: light-dark(#005CC5, #79B8FF);">self</span><span>.</span><span>celsius</span><span style="color: light-dark(#005CC5, #79B8FF);">}</span><span style="color: light-dark(#032F62, #9ECBFF);"> °C</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    def</span><span style="color: light-dark(#005CC5, #79B8FF);"> __repr__</span><span>(</span><span>self</span><span>)</span><span> -&gt;</span><span style="color: light-dark(#005CC5, #79B8FF);"> str</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">        return</span><span style="color: light-dark(#D73A49, #F97583);"> f</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">Temperature(</span><span style="color: light-dark(#005CC5, #79B8FF);">{</span><span style="color: light-dark(#005CC5, #79B8FF);">self</span><span>.</span><span>celsius</span><span style="color: light-dark(#005CC5, #79B8FF);">}</span><span style="color: light-dark(#032F62, #9ECBFF);">)</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>extension</span><span> Temperature</span><span>(</span><span>Bool</span><span>)</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    def</span><span style="color: light-dark(#005CC5, #79B8FF);"> __bool__</span><span>(</span><span>self</span><span>)</span><span> -&gt;</span><span style="color: light-dark(#005CC5, #79B8FF);"> bool</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">        return</span><span style="color: light-dark(#005CC5, #79B8FF);"> self</span><span>.</span><span>celsius</span><span style="color: light-dark(#D73A49, #F97583);"> &gt;</span><span style="color: light-dark(#005CC5, #79B8FF);"> 0.0</span></span></code></pre>
+<p><code>str()</code>, <code>repr()</code>, f-strings, <code>print()</code> and conditions use these
+implementations. <code>print(Temperature(21.5))</code> prints <code>21.5 °C</code>,
+<code>print([Temperature(21.5)])</code> prints <code>[Temperature(21.5)]</code>, and
+<code>if Temperature(-3.0):</code> takes the false branch. Containers, tuples and optional
+values format their elements with each element's own <code>Show</code>, and subclasses
+inherit their parent's implementations.</p>
+<p>The compiler picks the implementation from the static type, so for builtin
+types, printing and truth tests are direct native calls. Generic code keeps a
+caller's implementation through a bound, as in <code>def truth[A(Bool)](x: A)</code>.</p>
+<p>Related work: <a rel="external" href="https://github.com/actonlang/acton/pull/3449">#3449</a>.</p>
+<h2 id="a-faster-leaner-core">A faster, leaner core</h2>
+<p>Much of the builtin library moved from C to Zig: <code>dict</code>, <code>idict</code>, <code>ilist</code>,
+<code>set</code>, <code>iset</code>, the fixed-width integers, and text search in <code>str</code>, <code>bytes</code> and
+<code>bytearray</code>. Most of it got faster. On an Apple M4 Pro, inserting <code>str</code> keys
+into a <code>dict</code> takes 9% to 17% less time, looping over the values of a large
+<code>dict</code> about 30% less, and changing a large <code>ilist</code> 30% to 38% less. Copying a
+set with <code>set(s)</code> is 7 to 15 times faster, and text search, UTF-8 decoding and
+case conversion use vector instructions. The fixed-width integers now behave
+the same in generic and concrete code, for example on division by zero.</p>
+<p>The garbage collector now knows, from the type of each object, which fields
+are pointers. It skips objects without pointers and scans only the pointer
+fields of the rest, so an integer that happens to look like an address no
+longer keeps dead objects in memory. The tables of <code>dict</code>, <code>set</code> and <code>flatdict</code>
+are scanned only for their elements. Most of these field descriptions are
+computed when the program compiles.</p>
+<p>Programs allocate less, too. Optional scalars such as <code>?int</code>, <code>?float</code> and
+<code>?bool</code> in fields, locals and constructor arguments are stored without a box,
+<code>str</code> and <code>bytes</code> literals no longer allocate, and a string takes exactly its
+UTF-8 length.</p>
+<p>There are new builtins:</p>
+<ul>
+<li><code>flatdict[K, V]</code> is a mutable mapping without a fixed order. <code>reserve(n)</code>
+makes room for <code>n</code> entries in advance, and <code>dict.reserve(n)</code> does the same
+for ordered dictionaries.</li>
+<li><code>cptr</code> lets a C extension keep a C pointer in an Acton value. A pointer into
+garbage-collected memory keeps that memory alive.</li>
+<li><code>std.fixedarray.FixedArray[N, A]</code> is an array with its length in its type,
+as shown above.</li>
+</ul>
+<p>Programs no longer link libc++, and the bundled Zig toolchain brings faster
+<code>memcmp</code> and <code>bcmp</code> to every target.</p>
+<p>Related work: <a rel="external" href="https://github.com/actonlang/acton/pull/3470">#3470</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3509">#3509</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3515">#3515</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3518">#3518</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3527">#3527</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3555">#3555</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3561">#3561</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3566">#3566</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3577">#3577</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3587">#3587</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3609">#3609</a>, and
+<a rel="external" href="https://github.com/actonlang/acton/pull/3611">#3611</a>.</p>
+<h2 id="generators-and-a-snappier-workflow">Generators and a snappier workflow</h2>
+<p>Generators bring tools like <code>npm</code> into an Acton build without making every
+build depend on them. The <code>generators</code> table in <code>Build.act</code> names an actor,
+its inputs and its outputs:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="python"><span class="giallo-l"><span>generators</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> {</span></span>
+<span class="giallo-l"><span style="color: light-dark(#032F62, #9ECBFF);">    &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">webui</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>:</span><span> (</span></span>
+<span class="giallo-l"><span>        actor</span><span>=</span><span>tools</span><span>.</span><span>webui</span><span>,</span></span>
+<span class="giallo-l"><span>        description</span><span>=</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">Build the web UI with npm</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span></span>
+<span class="giallo-l"><span>        inputs</span><span>=</span><span>[</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">webui/src/</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">webui/package.json</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>]</span><span>,</span></span>
+<span class="giallo-l"><span>        outputs</span><span>=</span><span>[</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">webui/build/</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>]</span></span>
+<span class="giallo-l"><span>    )</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p><code>acton build webui</code> runs this generator. Its actor can run any program, and
+with the new <code>inherit_stdin</code>, <code>inherit_stdout</code> and <code>inherit_stderr</code> options of
+<code>env.process.spawn</code> and <code>env.process.run</code>, a tool like <code>npm</code> prints its
+progress as it runs and can ask questions. You commit the output, and a
+derived module can embed it in the program. A plain <code>acton build</code> never runs a
+generator, so a fresh clone builds without <code>npm</code>. Derived modules of
+dependencies that nothing imports are no longer generated.</p>
+<p>The edit loop got faster as well. In watch mode and in your editor, a new edit
+now cancels a long type check instead of waiting for it to finish. Ctrl-C in
+<code>acton repl</code> cancels the current input and returns to the prompt with your
+session intact. Debug programs and tests run faster, because Acton's base
+library and the bundled C libraries, the garbage collector included, are now
+built optimized; <code>--debug-all</code> keeps them unoptimized for stepping through
+them in a debugger. <code>acton doc</code> now shows final classes and actors, and the
+members of actors with their types.</p>
+<p>Related work: <a rel="external" href="https://github.com/actonlang/acton/pull/3441">#3441</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3498">#3498</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3510">#3510</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3516">#3516</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3543">#3543</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3546">#3546</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3557">#3557</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3586">#3586</a>, and
+<a rel="external" href="https://github.com/actonlang/acton/pull/3599">#3599</a>.</p>
+<h2 id="standard-library-and-runtime">Standard library and runtime</h2>
+<p>Across the standard library and runtime:</p>
+<ul>
+<li>Stdin works when it is a file or a device, as in <code>./prog &lt; file</code>, and its
+handler gets <code>None</code> at the end of input. Bytes that are not valid UTF-8 no
+longer block the text after them.</li>
+<li><code>net.TCPListener</code>, <code>net.TLSListener</code> and <code>net.UDPListener</code> listen on every
+address, IPv4 and IPv6, when given <code>""</code>.</li>
+<li>Writes of 4 GiB or more to files, processes and sockets are no longer
+truncated.</li>
+<li><code>std.http.Request</code> has the client's address and port in <code>remote_address</code>
+and <code>remote_port</code>.</li>
+<li>Pending TCP connects, UDP sends and stdin writes stay alive until they
+complete, which fixes corrupted output and crashes, mostly on Windows.</li>
+<li>A program that crashes on Linux or macOS now exits reliably.</li>
+</ul>
+<p>Related work: <a rel="external" href="https://github.com/actonlang/acton/pull/3194">#3194</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3495">#3495</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3508">#3508</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3522">#3522</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3548">#3548</a>,
+<a rel="external" href="https://github.com/actonlang/acton/pull/3603">#3603</a>, and
+<a rel="external" href="https://github.com/actonlang/acton/pull/3610">#3610</a>.</p>
+<h2 id="before-upgrading">Before upgrading</h2>
+<p>A few changes need updates to existing code:</p>
+<ul>
+<li>Move <code>__str__</code> and <code>__repr__</code> methods into <code>extension MyType(Show)</code>, and
+<code>__bool__</code> into <code>extension MyType(Bool)</code>. Generic code needs <code>Show</code> or <code>Bool</code>
+bounds to keep a caller's implementation. Without a bound, every value
+except <code>None</code> counts as true.</li>
+<li><code>actor Name:</code> without parentheses now declares an abstract actor. Write
+<code>actor Name():</code> for a concrete actor without parameters. A child's
+<code>__startup__</code> replaces its parent's; call <code>Parent.__startup__()</code> from it to
+run both.</li>
+<li>Change explicit <code>proc</code> annotations on public actor methods, including
+<code>__startup__</code>, to <code>action</code>.</li>
+<li>Classes can no longer inherit from builtin types such as <code>int</code>, <code>str</code> and
+<code>list</code>, or from <code>Env</code>.</li>
+<li><code>x * y + z</code> now rounds the product before the addition, also with <code>--fast</code>.
+Use <code>std.math.fma(x, y, z)</code> for a single rounding.</li>
+<li>Stdin handlers take <code>?str</code> or <code>?bytes</code>.</li>
+<li><code>index</code> and <code>rindex</code> on <code>str</code>, <code>bytes</code> and <code>bytearray</code> raise <code>KeyError</code>
+when the substring is missing, and <code>u8</code> values format as numbers.</li>
+<li>Native extensions need the most work: <code>str</code> and <code>bytes</code> are no longer one
+contiguous, NUL-terminated buffer, <code>ilist</code>, <code>idict</code> and <code>iset</code> are read
+through functions, and classes written in C must describe their fields for
+the garbage collector.</li>
+</ul>
+<p>The <a rel="external" href="https://github.com/actonlang/acton/blob/main/CHANGELOG.md">full changelog</a>
+has the complete list of changes and compatibility notes. The
+<a href="https://www.acton-lang.org/install/">installation guide</a> covers getting Acton on your system.</p>
+
+
+        </div>
+
+        
+        
+    </main>
+
+    
+    <footer>
+        <small class="subtext">
+            <a href="https://www.acton-lang.org">Acton-lang.org</a> © 2021
+        </small>
+    </footer>
+    
+</body>
+<script>
+    function highlightNav(heading) {
+        let pathname = location.pathname;
+        document.querySelectorAll(".toc a").forEach((item) => {
+            item.classList.remove("active");
+        });
+        document.querySelector(".toc a[href$='" + pathname + "#" + heading + "']").classList.add("active");
+    }
+
+    let currentHeading = "";
+    window.onscroll = function () {
+        let h = document.querySelectorAll("h1,h2,h3,h4,h5,h6");
+        let elementArr = [];
+
+        h.forEach(item => {
+            if (item.id !== "") {
+                elementArr[item.id] = item.getBoundingClientRect().top;
+            }
+        });
+        elementArr.sort();
+        for (let key in elementArr) {
+            if (!elementArr.hasOwnProperty(key)) {
+                continue;
+            }
+            if (elementArr[key] > 0 && elementArr[key] < 300) {
+                if (currentHeading !== key) {
+                    highlightNav(key);
+                    currentHeading = key;
+                }
+                break;
+            }
+        }
+    }
+</script>
+
+</html>
